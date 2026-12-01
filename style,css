@@ -1,0 +1,112 @@
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #080d19;
+    color: #e8edf7;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #202b40;
+    background: #0b1220;
+}
+
+.logo { font-size: 23px; font-weight: 700; color: white; }
+.logo span { color: #36d6bd; }
+.nav-label { color: #8795aa; font-size: 12px; letter-spacing: 2px; }
+.status { color: #36d6bd; font-size: 12px; }
+
+.container { width: 90%; max-width: 1000px; margin: auto; }
+
+.hero { text-align: center; padding: 65px 15px 35px; }
+
+.tag {
+    display: inline-block;
+    color: #36d6bd;
+    background: #102b32;
+    border: 1px solid #20504e;
+    border-radius: 30px;
+    padding: 9px 17px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 23px;
+}
+
+.hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.2; margin-bottom: 18px; }
+.hero h1 span { color: #36d6bd; }
+.hero p { color: #9aa8bb; max-width: 590px; margin: auto; line-height: 1.7; }
+
+.main-card {
+    max-width: 700px;
+    margin: 20px auto 65px;
+    padding: 35px;
+    background: #111b2c;
+    border: 1px solid #26364d;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #00000035;
+}
+
+.card-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.card-heading h2 { font-size: 22px; margin-bottom: 7px; }
+.card-heading p { color: #91a0b5; font-size: 14px; }
+.secure-icon { color: #36d6bd; font-size: 32px; }
+
+.main-card label { display: block; color: #aab7c9; font-size: 11px; letter-spacing: 1px; margin-bottom: 12px; }
+
+.password-box {
+    display: flex;
+    border: 1px solid #35465f;
+    background: #0a1220;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.password-box:focus-within { border-color: #36d6bd; }
+.password-box input { flex: 1; min-width: 0; padding: 16px; background: transparent; border: none; outline: none; color: white; font-size: 15px; }
+.password-box button { padding: 0 18px; border: none; background: transparent; color: #36d6bd; cursor: pointer; font-weight: 700; }
+
+.strength-heading { display: flex; justify-content: space-between; margin: 25px 0 12px; font-size: 14px; }
+#strength { color: #36d6bd; font-weight: 600; }
+
+.progress { height: 9px; background: #26344a; border-radius: 20px; overflow: hidden; }
+#strengthBar { width: 0%; height: 100%; background: #36d6bd; border-radius: 20px; transition: width .3s ease; }
+
+.check-heading { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 17px; }
+.check-heading h3, .suggestions h3 { font-size: 16px; }
+.check-heading span { font-size: 10px; color: #36d6bd; letter-spacing: 1px; }
+
+.checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.check-item { color: #9aa8bb; font-size: 13px; padding: 12px; background: #0b1423; border-radius: 8px; }
+
+.suggestions { margin-top: 27px; padding: 20px; background: #10252c; border: 1px solid #20504e; border-radius: 10px; }
+.suggestions h3 { color: #36d6bd; margin-bottom: 10px; }
+.suggestions p { color: #b2c0cf; font-size: 13px; line-height: 1.6; }
+
+.privacy-note { color: #36d6bd; text-align: center; font-size: 12px; margin-top: 25px; line-height: 1.6; }
+
+.tips-section { padding-bottom: 65px; text-align: center; }
+.tips-section h2 { font-size: 25px; margin-bottom: 28px; }
+.tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.tip { background: #111b2c; border: 1px solid #26364d; border-radius: 13px; padding: 25px 18px; }
+.tip span { font-size: 28px; }
+.tip h3 { font-size: 15px; margin: 15px 0 10px; }
+.tip p { color: #9aa8bb; font-size: 13px; line-height: 1.6; }
+
+footer { text-align: center; padding: 30px 15px; border-top: 1px solid #202b40; background: #0b1220; }
+footer p { color: #8795aa; font-size: 12px; margin-top: 9px; }
+
+@media (max-width: 650px) {
+    .navbar { padding: 18px 5%; }
+    .nav-label { display: none; }
+    .hero { padding-top: 45px; }
+    .main-card { padding: 23px 18px; }
+    .checklist, .tips-grid { grid-template-columns: 1fr; }
+    .tips-section h2 { font-size: 21px; }
+}

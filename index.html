@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SecurePass helps you understand password strength and improve your password security.">
+    <title>SecurePass | Password Security Checker</title>
+   
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:Arial,sans-serif;
+    background:#080d19;
+    color:#e8edf7;
+    min-height:100vh;
+}
+
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 8%;
+    background:#0b1220;
+    border-bottom:1px solid #26364d;
+}
+
+.logo {font-size:23px;font-weight:bold;color:white}
+.logo span,.hero h1 span {color:#36d6bd}
+.nav-label,.card-heading p {color:#91a0b5;font-size:13px}
+.status {color:#36d6bd;font-size:12px}
+
+.container {width:90%;max-width:1000px;margin:auto}
+
+.hero {text-align:center;padding:65px 15px 35px}
+.tag {
+ display:inline-block;padding:9px 17px;margin-bottom:23px;
+ color:#36d6bd;background:#102b32;border:1px solid #20504e;
+ border-radius:30px;font-size:12px;
+}
+.hero h1 {font-size:clamp(32px,5vw,50px);line-height:1.2;margin-bottom:18px}
+.hero p {color:#9aa8bb;max-width:590px;margin:auto;line-height:1.7}
+
+.main-card {
+ max-width:700px;margin:20px auto 65px;padding:35px;
+ background:#111b2c;border:1px solid #26364d;border-radius:18px;
+ box-shadow:0 15px 50px #0005;
+}
+.card-heading {display:flex;justify-content:space-between;margin-bottom:30px}
+.card-heading h2 {margin-bottom:8px}
+.secure-icon {font-size:32px;color:#36d6bd}
+
+.main-card label {display:block;color:#aab7c9;font-size:12px;margin-bottom:12px}
+.password-box {display:flex;background:#0a1220;border:1px solid #35465f;border-radius:10px;overflow:hidden}
+.password-box input {flex:1;min-width:0;padding:16px;background:transparent;border:0;outline:0;color:white;font-size:15px}
+.password-box button {padding:0 18px;background:transparent;border:0;color:#36d6bd;cursor:pointer}
+
+.strength-heading {display:flex;justify-content:space-between;margin:25px 0 12px;font-size:14px}
+#strength {color:#36d6bd}
+.progress {height:9px;background:#26344a;border-radius:20px;overflow:hidden}
+#strengthBar {height:100%;width:0;background:#36d6bd;transition:width .3s}
+
+.check-heading {display:flex;justify-content:space-between;margin:30px 0 17px}
+.check-heading span {color:#36d6bd;font-size:11px}
+.checklist {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.check-item {padding:12px;background:#0b1423;border-radius:8px;color:#9aa8bb;font-size:13px}
+
+.suggestions {margin-top:27px;padding:20px;background:#10252c;border:1px solid #20504e;border-radius:10px}
+.suggestions h3 {color:#36d6bd;margin-bottom:10px}
+.suggestions p {color:#b2c0cf;font-size:13px;line-height:1.6}
+.privacy-note {color:#36d6bd;text-align:center;font-size:12px;margin-top:25px}
+
+.tips-section {padding-bottom:65px;text-align:center}
+.tips-section h2 {margin-bottom:28px}
+.tips-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tip {padding:25px 18px;background:#111b2c;border:1px solid #26364d;border-radius:13px}
+.tip span {font-size:28px}
+.tip h3 {margin:15px 0 10px;font-size:15px}
+.tip p {color:#9aa8bb;font-size:13px;line-height:1.6}
+
+footer {text-align:center;padding:30px 15px;background:#0b1220;border-top:1px solid #26364d}
+footer p {color:#8795aa;font-size:12px;margin-top:9px}
+
+@media(max-width:650px) {
+ .navbar {padding:18px 5%}
+ .nav-label {display:none}
+ .main-card {padding:23px 18px}
+ .checklist,.tips-grid {grid-template-columns:1fr}
+}
+</style>
+
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡 Secure<span>Pass</span></div>
+        <div class="nav-label">PASSWORD SECURITY CENTER</div>
+        <div class="status">● LOCAL & PRIVATE</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="tag">✦ SMART PASSWORD ANALYZER</div>
+            <h1>Your Security Starts<br>
+                With a <span>Stronger Password.</span>
+            </h1>
+            <p>
+                Check your password strength, discover potential weaknesses,
+                and learn how to protect your digital identity.
+            </p>
+        </section>
+
+        <section class="main-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>🔐 Password Analyzer</h2>
+                    <p>Evaluate your password security instantly.</p>
+                </div>
+                <div class="secure-icon">✧</div>
+            </div>
+
+            <label for="password">ENTER A SAMPLE PASSWORD</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Type a sample password..."
+                    autocomplete="off"
+                >
+                <button type="button" id="togglePassword">SHOW</button>
+            </div>
+
+            <div class="strength-heading">
+                <span>Security Level</span>
+                <span id="strength">Not checked</span>
+            </div>
+
+            <div class="progress">
+                <div id="strengthBar"></div>
+            </div>
+
+            <div class="check-heading">
+                <h3>Security Requirements</h3>
+                <span>LIVE CHECK</span>
+            </div>
+
+            <div class="checklist">
+                <div class="check-item" id="length">○ At least 12 characters</div>
+                <div class="check-item" id="uppercase">○ Uppercase letters (A-Z)</div>
+                <div class="check-item" id="lowercase">○ Lowercase letters (a-z)</div>
+                <div class="check-item" id="number">○ Contains numbers (0-9)</div>
+                <div class="check-item" id="special">○ Special characters (!@#)</div>
+            </div>
+
+            <div class="suggestions">
+                <h3>💡 Security Recommendations</h3>
+                <p id="suggestions">
+                    Enter a sample password to receive personalized suggestions.
+                </p>
+            </div>
+
+            <p class="privacy-note">
+                🔒 Your password is checked locally in your browser.
+                It is not uploaded or stored.
+            </p>
+
+        </section>
+
+        <section class="tips-section">
+            <h2>Stay One Step Ahead of Cyber Threats</h2>
+
+            <div class="tips-grid">
+                <div class="tip">
+                    <span>🔑</span>
+                    <h3>Use Unique Passwords</h3>
+                    <p>Never reuse the same password across important accounts.</p>
+                </div>
+
+                <div class="tip">
+                    <span>🛡️</span>
+                    <h3>Enable 2FA</h3>
+                    <p>Add another layer of protection with multi-factor authentication.</p>
+                </div>
+
+                <div class="tip">
+                    <span>🚫</span>
+                    <h3>Avoid Personal Details</h3>
+                    <p>Don't include names, birthdays or easily guessed information.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="logo">🛡 Secure<span>Pass</span></div>
+        <p>Building safer digital habits, one password at a time.</p>
+        <p>Cybersecurity Awareness Project | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
